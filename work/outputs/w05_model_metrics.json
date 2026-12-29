@@ -1,0 +1,39 @@
+{
+  "seed": 42,
+  "split": "StratifiedGroupKFold(5) by client",
+  "n": 18010,
+  "results": {
+    "Random list (base rate)": {
+      "ROC-AUC": 0.5,
+      "Avg precision": 0.616,
+      "P@20": 0.616,
+      "P@50": 0.616,
+      "P@100": 0.616,
+      "P@500": 0.616
+    },
+    "Week 4 rule": {
+      "ROC-AUC": 0.559,
+      "Avg precision": 0.656,
+      "P@20": 0.7,
+      "P@50": 0.76,
+      "P@100": 0.77,
+      "P@500": 0.772
+    },
+    "Logistic Regression": {
+      "ROC-AUC": 0.629,
+      "Avg precision": 0.716,
+      "P@20": 0.95,
+      "P@50": 0.86,
+      "P@100": 0.87,
+      "P@500": 0.816
+    },
+    "Random Forest": {
+      "ROC-AUC": 0.627,
+      "Avg precision": 0.707,
+      "P@20": 0.8,
+      "P@50": 0.88,
+      "P@100": 0.83,
+      "P@500": 0.748
+    }
+  }
+}

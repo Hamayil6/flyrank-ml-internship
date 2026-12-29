@@ -1,0 +1,18 @@
+{
+  "cap_per_client": 5,
+  "k": 50,
+  "results": {
+    "Week 4 rule": {
+      "P@50": 0.72,
+      "clients in list": 15.0
+    },
+    "Logistic Regression": {
+      "P@50": 0.94,
+      "clients in list": 11.0
+    },
+    "Random Forest": {
+      "P@50": 0.78,
+      "clients in list": 12.0
+    }
+  }
+}

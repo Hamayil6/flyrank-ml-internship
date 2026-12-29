@@ -1,0 +1,38 @@
+{
+  "seed": 42,
+  "base_rate": 0.6158,
+  "results": {
+    "Logistic Regression | before: random split": {
+      "ROC-AUC": 0.678,
+      "Avg precision": 0.758,
+      "P@20": 1.0,
+      "P@50": 0.92,
+      "P@100": 0.9,
+      "P@500": 0.876
+    },
+    "Logistic Regression | after: grouped split": {
+      "ROC-AUC": 0.629,
+      "Avg precision": 0.716,
+      "P@20": 0.95,
+      "P@50": 0.86,
+      "P@100": 0.87,
+      "P@500": 0.816
+    },
+    "Random Forest | before: random split": {
+      "ROC-AUC": 0.714,
+      "Avg precision": 0.793,
+      "P@20": 0.95,
+      "P@50": 0.98,
+      "P@100": 0.98,
+      "P@500": 0.926
+    },
+    "Random Forest | after: grouped split": {
+      "ROC-AUC": 0.627,
+      "Avg precision": 0.707,
+      "P@20": 0.8,
+      "P@50": 0.88,
+      "P@100": 0.83,
+      "P@500": 0.748
+    }
+  }
+}
