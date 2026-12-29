@@ -1,0 +1,314 @@
+{
+ "release": "v20260703",
+ "seed": 42,
+ "versions": {
+  "sklearn": "1.6.1",
+  "duckdb": "1.3.2"
+ },
+ "winner": "Logistic Regression",
+ "features": [
+  "log_rate_1",
+  "log_rate_2",
+  "log_rate_3",
+  "trend_1",
+  "trend_2",
+  "trend_inside_month",
+  "log_clicks_1",
+  "ctr_1",
+  "position_1",
+  "position_change",
+  "active_share",
+  "new_page",
+  "client_trend",
+  "trend_vs_client",
+  "age_days"
+ ],
+ "snapshots": {
+  "2026-03": {
+   "pages": 68425,
+   "clients": 25,
+   "base_rate": 0.2452,
+   "biggest_client_share": 0.268
+  },
+  "2026-04": {
+   "pages": 100334,
+   "clients": 39,
+   "base_rate": 0.5071,
+   "biggest_client_share": 0.216
+  },
+  "2026-05": {
+   "pages": 104686,
+   "clients": 42,
+   "base_rate": 0.5627,
+   "biggest_client_share": 0.217
+  },
+  "2026-06": {
+   "pages": 111125,
+   "clients": 42,
+   "base_rate": 0.6466,
+   "biggest_client_share": 0.216
+  }
+ },
+ "panel": {
+  "2025-12": {
+   "pages": 109604,
+   "impressions": 112392017
+  },
+  "2026-01": {
+   "pages": 121520,
+   "impressions": 144345509
+  },
+  "2026-02": {
+   "pages": 153525,
+   "impressions": 180123953
+  },
+  "2026-03": {
+   "pages": 176738,
+   "impressions": 280657589
+  },
+  "2026-04": {
+   "pages": 194758,
+   "impressions": 292067214
+  },
+  "2026-05": {
+   "pages": 237907,
+   "impressions": 266164889
+  },
+  "2026-06": {
+   "pages": 208634,
+   "impressions": 216194863
+  }
+ },
+ "validation_may": {
+  "Random list (base rate)": {
+   "ROC-AUC": 0.5,
+   "Avg precision": 0.563,
+   "P@50": 0.563,
+   "P@50, max 5 per client": 0.563,
+   "P@500": 0.563,
+   "clients in that list": null
+  },
+  "Week 4 rule": {
+   "ROC-AUC": 0.54,
+   "Avg precision": 0.597,
+   "P@50": 0.74,
+   "P@50, max 5 per client": 0.76,
+   "P@500": 0.746,
+   "clients in that list": 15
+  },
+  "Fresh-drop rule": {
+   "ROC-AUC": 0.703,
+   "Avg precision": 0.76,
+   "P@50": 0.86,
+   "P@50, max 5 per client": 0.88,
+   "P@500": 0.926,
+   "clients in that list": 20
+  },
+  "Logistic Regression": {
+   "ROC-AUC": 0.722,
+   "Avg precision": 0.766,
+   "P@50": 0.9,
+   "P@50, max 5 per client": 0.94,
+   "P@500": 0.922,
+   "clients in that list": 19
+  },
+  "Gradient Boosting": {
+   "ROC-AUC": 0.585,
+   "Avg precision": 0.66,
+   "P@50": 1,
+   "P@50, max 5 per client": 0.98,
+   "P@500": 0.976,
+   "clients in that list": 14
+  }
+ },
+ "sealed_june": {
+  "Random list (base rate)": {
+   "ROC-AUC": 0.5,
+   "Avg precision": 0.647,
+   "P@50": 0.647,
+   "P@50, max 5 per client": 0.647,
+   "P@500": 0.647,
+   "clients in that list": null
+  },
+  "Week 4 rule": {
+   "ROC-AUC": 0.519,
+   "Avg precision": 0.672,
+   "P@50": 0.66,
+   "P@50, max 5 per client": 0.62,
+   "P@500": 0.818,
+   "clients in that list": 13
+  },
+  "Fresh-drop rule": {
+   "ROC-AUC": 0.701,
+   "Avg precision": 0.801,
+   "P@50": 1,
+   "P@50, max 5 per client": 0.98,
+   "P@500": 0.986,
+   "clients in that list": 19
+  },
+  "Logistic Regression, later month": {
+   "ROC-AUC": 0.709,
+   "Avg precision": 0.807,
+   "P@50": 1,
+   "P@50, max 5 per client": 0.96,
+   "P@500": 0.976,
+   "clients in that list": 18
+  },
+  "Logistic Regression, later month + new client": {
+   "ROC-AUC": 0.712,
+   "Avg precision": 0.807,
+   "P@50": 1,
+   "P@50, max 5 per client": 0.98,
+   "P@500": 0.974,
+   "clients in that list": 17
+  }
+ },
+ "gain_95_range_new_clients": {
+  "ROC-AUC gain over fresh-drop rule": [
+   -0.015,
+   0.035
+  ],
+  "ROC-AUC gain over rule": [
+   0.166,
+   0.215
+  ],
+  "P@50 (max 5 per client) gain over rule": [
+   0.14,
+   0.561
+  ]
+ },
+ "clients_model_beats_rule": [
+  29,
+  29
+ ],
+ "clients_model_beats_fresh_rule": [
+  14,
+  29
+ ],
+ "healthy_pages": {
+  "n": 72497,
+  "list_near_zero": 1,
+  "list_still_healthy": 0,
+  "results": {
+   "Random list (base rate)": {
+    "ROC-AUC": 0.5,
+    "Avg precision": 0.557,
+    "P@50": 0.557,
+    "P@50, max 5 per client": 0.557,
+    "P@500": 0.557,
+    "clients in that list": null
+   },
+   "Week 4 rule": {
+    "ROC-AUC": 0.498,
+    "Avg precision": 0.571,
+    "P@50": 0.64,
+    "P@50, max 5 per client": 0.6,
+    "P@500": 0.77,
+    "clients in that list": 13
+   },
+   "Fresh-drop rule": {
+    "ROC-AUC": 0.641,
+    "Avg precision": 0.666,
+    "P@50": 0.76,
+    "P@50, max 5 per client": 0.68,
+    "P@500": 0.758,
+    "clients in that list": 16
+   },
+   "Logistic Regression, later month + new client": {
+    "ROC-AUC": 0.67,
+    "Avg precision": 0.691,
+    "P@50": 0.86,
+    "P@50, max 5 per client": 0.8,
+    "P@500": 0.84,
+    "clients in that list": 17
+   }
+  }
+ },
+ "duplicate_rows_removed": [
+  100,
+  1202786
+ ],
+ "risk_groups_fell_pct": {
+  "1": 28.6,
+  "2": 46.3,
+  "3": 54.2,
+  "4": 60.2,
+  "5": 64.9,
+  "6": 69.8,
+  "7": 74.2,
+  "8": 77.6,
+  "9": 81.4,
+  "10": 89.4
+ },
+ "importance": {
+  "trend_inside_month": 0.1775,
+  "log_rate_3": 0.1346,
+  "log_clicks_1": 0.0807,
+  "trend_2": 0.0804,
+  "new_page": 0.0427,
+  "trend_vs_client": 0.02,
+  "active_share": 0.016,
+  "trend_1": 0.0157,
+  "log_rate_2": 0.0072,
+  "client_trend": 0.0046,
+  "log_rate_1": 0.0031,
+  "ctr_1": -0.0002,
+  "position_change": -0.0006,
+  "position_1": -0.0015,
+  "age_days": -0.0029
+ },
+ "direction": {
+  "log_rate_1": -0.11,
+  "log_rate_2": 0.13,
+  "log_rate_3": 0.08,
+  "trend_1": -0.35,
+  "trend_2": 0.07,
+  "trend_inside_month": -0.78,
+  "log_clicks_1": -0.35,
+  "ctr_1": -0.39,
+  "position_1": 0.04,
+  "position_change": 0.03,
+  "active_share": -0.02,
+  "new_page": -0.1,
+  "client_trend": -0.29,
+  "trend_vs_client": -0.29,
+  "age_days": -0.12
+ },
+ "leak_test_auc": 1,
+ "reasons": {
+  "cooling_after_spike": {
+   "all_pages": 20375,
+   "fell_rate": 0.465,
+   "risky_pages": 254,
+   "in top 50": 0
+  },
+  "fading_now": {
+   "all_pages": 11768,
+   "fell_rate": 0.808,
+   "risky_pages": 5122,
+   "in top 50": 37
+  },
+  "model_risk_only": {
+   "all_pages": 22428,
+   "fell_rate": 0.606,
+   "risky_pages": 170,
+   "in top 50": 0
+  },
+  "page_falling_alone": {
+   "all_pages": 20911,
+   "fell_rate": 0.562,
+   "risky_pages": 304,
+   "in top 50": 0
+  },
+  "site_wide_fall": {
+   "all_pages": 35643,
+   "fell_rate": 0.772,
+   "risky_pages": 5263,
+   "in top 50": 13
+  }
+ },
+ "wrong_picks": [
+  1,
+  0
+ ]
+}

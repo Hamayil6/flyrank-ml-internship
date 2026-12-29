@@ -1,0 +1,13 @@
+{
+  "pages_scored": 18010,
+  "queue": 50,
+  "clients_in_queue": 11,
+  "base_rate": 0.616,
+  "queue_fell_rate": 0.94,
+  "reason_codes_in_queue": {
+    "already_falling": 21,
+    "risk_without_clear_sign": 15,
+    "losing_ground": 10,
+    "cooling_after_spike": 4
+  }
+}
