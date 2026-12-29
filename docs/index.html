@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which web pages should an editor check first? | Hamayil Aliyeva</title>
+<meta name="description" content="A test on 111,125 web pages: when does a model beat a one-line rule at finding pages that will lose Google Search visibility next month?">
+<style>
+:root{--bg:#fdfdfb;--ink:#1a2421;--soft:#56635e;--line:#d9dfdb;--accent:#1f7a55;--grey:#aab5b0;--track:#eef1ee}
+@media (prefers-color-scheme:dark){:root{--bg:#141a18;--ink:#e9eeeb;--soft:#a3b0ab;--line:#33403b;--accent:#4fb487;--grey:#66746e;--track:#212a27}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.62 Charter,"Bitstream Charter","Iowan Old Style",Georgia,serif}
+main{max-width:43rem;margin:0 auto;padding:3.5rem 1.25rem 5rem}
+h1{font-size:clamp(1.9rem,5.5vw,2.7rem);line-height:1.14;margin:0 0 1rem;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:1.42rem;line-height:1.25;margin:3.2rem 0 .7rem}
+h3{font-size:1.08rem;margin:1.8rem 0 .4rem}
+p,ul,ol{margin:0 0 1rem}li{margin:.3rem 0}
+a{color:var(--accent)}
+.by{color:var(--soft);margin-bottom:2.2rem}
+.abstract{border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:1.1rem 0 .3rem}
+.abstract h2{margin:0 0 .4rem;font-size:1.1rem}
+code{font:.86em ui-monospace,SFMono-Regular,Menlo,monospace}
+figure{margin:2rem 0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.87rem;line-height:1.4}
+figcaption{margin-top:.9rem;color:var(--soft);font-size:.9rem}
+figcaption b{color:var(--ink)}
+.ct{font-weight:600;margin:1.1rem 0 .5rem}
+.row{display:grid;grid-template-columns:8.4rem 1fr 3rem;gap:.7rem;align-items:center;margin:.42rem 0}
+.bar{height:18px;background:var(--track);border-radius:0 4px 4px 0}
+.bar i{display:block;height:100%;background:var(--grey);border-radius:0 4px 4px 0}
+.m .bar i{background:var(--accent)}.m{font-weight:600}
+.v{font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;align-items:end;height:210px;border-bottom:1px solid var(--ink);position:relative}
+.cols div{background:var(--accent);border-radius:4px 4px 0 0;position:relative}
+.cols span{position:absolute;top:-1.35rem;left:0;right:0;text-align:center;font-size:.76rem}
+.ax{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;text-align:center;margin-top:.3rem;color:var(--soft)}
+.tw{overflow-x:auto;margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font:.86rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.5rem .7rem .5rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;border-bottom:1px solid var(--ink)}td.n,th.n{text-align:right}
+@media(max-width:480px){body{font-size:17px}.row{grid-template-columns:6.6rem 1fr 2.6rem;gap:.5rem}}
+</style>
+</head>
+<body><main>
+<h1>Which web pages should an editor check first?</h1>
+<p class="by">Hamayil Aliyeva · FlyRank ML Internship capstone · December 2026</p>
+
+<section class="abstract"><h2>Abstract</h2>
+<p>Web pages often lose Google Search visibility before anyone notices, and an editor can check only about 50 pages a month. I asked which pages should be checked first. I used seven months of pseudonymized search data from the FlyRank warehouse, trained a simple model on March to May 2026 and tested it on 111,125 pages in June. Over all pages, the model was no better than a one-line rule: both lists of 50 were right 98% of the time, mostly on pages that had already collapsed. On pages that still looked healthy, 80% of the model's list fell, against 68% for the rule and 56% for a random list, so the model is useful as an early-warning list for human review, not as a replacement for a simple check.</p></section>
+
+<h2>1. The problem</h2>
+<p>Picture an editor who looks after thousands of articles. Last month one of them brought steady visits from Google. This month it is slipping. There is no alarm, and the editor finds out when the traffic is gone.</p>
+<p>FlyRank publishes and maintains content for its clients, so this is a daily question there: <strong>out of thousands of pages, which ones should a person open first?</strong> This paper supports that one decision. A wrong pick costs an editor's time. A missed page costs visits that nobody saw leaving.</p>
+
+<h2>2. Data</h2>
+<p>I used the FlyRank internship warehouse, release v20260703. It holds 78.8 million daily rows of search data with scrambled client and page ids. I read seven months, December 2025 to June 2026, which contain about 1.5 billion search impressions. An impression means the page was shown in Google Search results.</p>
+<ul>
+<li><strong>Tables:</strong> <code>fact_content_daily_performance</code> for the daily search numbers and <code>dim_content</code> for page dates and address ids.</li>
+<li><strong>Pages in the study:</strong> at least 100 impressions in the month before the decision, and a client with at least 25 tracked days.</li>
+<li><strong>Left out:</strong> the 90-day query table, because its window overlaps the months I predict, and all Google Analytics fields, because many rows have none.</li>
+<li><strong>Copies:</strong> items with the same address, or with identical numbers inside one client, were counted once.</li>
+</ul>
+
+<h2>3. Method</h2>
+<p><strong>One row</strong> is one page on the first day of a month. The three months before that day give the signals. The month after it gives the answer.</p>
+<p><strong>What counts as a fall:</strong> impressions per tracked day dropped by more than 20% against the month before. This was measured, not decided by a rule of the product.</p>
+<p><strong>Two simple rules to beat.</strong> The <em>older rule</em> picks pages that already fell 40% or more and puts bigger pages first. The <em>fresh-drop rule</em> uses one signal: how much weaker was the second half of last month than the first half?</p>
+<p><strong>The model</strong> is a logistic regression with 15 signals: recent impressions, trends, clicks, click rate, position, active days, page age and the trend of the whole site. I also tried gradient boosting. Results in May decided between them. The simple model ranked pages much better overall (ROC-AUC 0.722 against 0.585; 0.5 is a coin flip and 1.0 is perfect).</p>
+<h3>How I kept the test fair</h3>
+<ul>
+<li><strong>Later month:</strong> trained on March, April and May, tested on June.</li>
+<li><strong>New clients:</strong> for each group of clients in the test, the model was trained without them.</li>
+<li><strong>Leak check:</strong> every signal ends before the decision day. When I added the answer on purpose, the score jumped to 1.0, so the check works.</li>
+<li><strong>June was opened twice.</strong> The first run showed copies of pages in the list. I removed them, added the fresh-drop rule and ran June again. The signals and the way of choosing the model stayed the same.</li>
+</ul>
+
+<h2>4. Results</h2>
+<h3>Over all pages, one line of logic is enough</h3>
+<figure>
+<div class="ct">All pages: what share of the 50 picks really fell?</div>
+<div class="row" title="Random list: 64.7%"><span>Random list</span><div class="bar"><i style="width:64.7%"></i></div><span class="v">65%</span></div>
+<div class="row" title="Older rule: 62%"><span>Older rule</span><div class="bar"><i style="width:62%"></i></div><span class="v">62%</span></div>
+<div class="row" title="Fresh-drop rule: 98%"><span>Fresh-drop rule</span><div class="bar"><i style="width:98%"></i></div><span class="v">98%</span></div>
+<div class="row m" title="Model: 98%"><span>Model</span><div class="bar"><i style="width:98%"></i></div><span class="v">98%</span></div>
+<div class="ct">Only pages that still looked healthy</div>
+<div class="row" title="Random list: 55.7%"><span>Random list</span><div class="bar"><i style="width:55.7%"></i></div><span class="v">56%</span></div>
+<div class="row" title="Older rule: 60%"><span>Older rule</span><div class="bar"><i style="width:60%"></i></div><span class="v">60%</span></div>
+<div class="row" title="Fresh-drop rule: 68%"><span>Fresh-drop rule</span><div class="bar"><i style="width:68%"></i></div><span class="v">68%</span></div>
+<div class="row m" title="Model: 80%"><span>Model</span><div class="bar"><i style="width:80%"></i></div><span class="v">80%</span></div>
+<figcaption><b>Figure 1. The model earns its place only on pages that still look fine.</b> June 2026, lists of 50 with at most 5 pages per client. The model was tested on clients it had not seen. "Healthy" means the second half of May was not more than 20% weaker than the first half (72,497 of 111,125 pages).</figcaption>
+</figure>
+<p>The 98% looks impressive, but the list itself tells another story. For every page in the model's list, the second half of May had less than a tenth of the impressions of the first half. The model had found pages that were already gone.</p>
+<div class="tw"><table>
+<tr><th>June 2026, all pages</th><th class="n">ROC-AUC</th><th class="n">Right in top 50*</th><th class="n">Right in top 500</th></tr>
+<tr><td>Random list</td><td class="n">0.500</td><td class="n">65%</td><td class="n">65%</td></tr>
+<tr><td>Older rule</td><td class="n">0.519</td><td class="n">62%</td><td class="n">82%</td></tr>
+<tr><td>Fresh-drop rule</td><td class="n">0.701</td><td class="n">98%</td><td class="n">99%</td></tr>
+<tr><td>Model, new clients</td><td class="n">0.712</td><td class="n">98%</td><td class="n">97%</td></tr>
+</table></div>
+<p>*At most 5 pages per client. The model's gain in ROC-AUC over the fresh-drop rule is so small that it may be zero: the 95% range goes from −0.015 to +0.035. Inside single clients with 100 or more pages, the model wins for 14 of 29. Against the older rule it wins for all 29.</p>
+
+<h3>On healthy-looking pages, the model sees more</h3>
+<p>These are the pages where a warning is worth something, because there is still traffic to save. Here 40 of the model's 50 picks fell, against 34 for the fresh-drop rule. The gap also shows in the longer list: 84% against 76% in the top 500. I added this view after I had seen June, and 50 pages is a small sample. I read it as a promising direction, not as proof.</p>
+
+<h3>A higher score does mean more falls</h3>
+<figure>
+<div style="height:1.4rem"></div>
+<div class="cols" role="img" aria-label="Share of pages that fell in each risk group, from 28.6 percent in the lowest group to 89.4 percent in the highest">
+<div style="height:28.6%" title="Group 1: 28.6%"><span>29</span></div><div style="height:46.3%" title="Group 2: 46.3%"><span>46</span></div><div style="height:54.2%" title="Group 3: 54.2%"><span>54</span></div><div style="height:60.2%" title="Group 4: 60.2%"><span>60</span></div><div style="height:64.9%" title="Group 5: 64.9%"><span>65</span></div><div style="height:69.8%" title="Group 6: 69.8%"><span>70</span></div><div style="height:74.2%" title="Group 7: 74.2%"><span>74</span></div><div style="height:77.6%" title="Group 8: 77.6%"><span>78</span></div><div style="height:81.4%" title="Group 9: 81.4%"><span>81</span></div><div style="height:89.4%" title="Group 10: 89.4%"><span>89</span></div></div>
+<div class="ax"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+<figcaption><b>Figure 2. The risk groups climb without a break.</b> Share of pages that fell in June (%), from the lowest-risk tenth (1) to the highest (10). Over all pages it was 65%.</figcaption>
+</figure>
+<p>The strongest signal is the trend inside the last month. After it come the level three months ago and the clicks last month. Pages with more clicks were at lower risk. These are patterns in this data, not causes.</p>
+
+<h2>5. Limits</h2>
+<ul>
+<li><strong>One test month.</strong> In June 65% of the pages fell, against 25% in March. Another month could look different, and seven months cannot show yearly seasons.</li>
+<li><strong>A fall is not always a content problem.</strong> A redirect, a tracking change, a season or a sister page can cause the same drop.</li>
+<li><strong>No cause and effect.</strong> Nothing here shows that updating a page would bring its traffic back.</li>
+<li><strong>Clients that stopped tracking are left out.</strong> In real use, nobody knows that in advance.</li>
+<li><strong>Near-copies can remain,</strong> and one client holds 22% of the test pages. That is why each client gets at most 5 places in a list.</li>
+</ul>
+
+<h2>6. What an editor should do first</h2>
+<ol>
+<li><strong>Run the fresh-drop rule on everything.</strong> It needs no model. For pages it finds, check first whether the page was removed, redirected or lost its tracking.</li>
+<li><strong>If a whole site is falling, check the site once.</strong> Don't go page by page.</li>
+<li><strong>Use the model for pages that still look healthy.</strong> Review its top 50, with at most 5 pages per client.</li>
+<li><strong>If a page just jumped, wait a month.</strong> These pages fell less often than average.</li>
+</ol>
+<div class="tw"><table>
+<tr><th>What the page shows</th><th class="n">Pages</th><th class="n">Fell in June</th><th>First action</th></tr>
+<tr><td>Faded inside the last month (40% or more)</td><td class="n">11,768</td><td class="n">81%</td><td>Review this page first</td></tr>
+<tr><td>The whole site fell (20% or more)</td><td class="n">35,643</td><td class="n">77%</td><td>Check the site first</td></tr>
+<tr><td>No clear sign</td><td class="n">22,428</td><td class="n">61%</td><td>Quick look if the model ranks it high</td></tr>
+<tr><td>The page fell, the site did not</td><td class="n">20,911</td><td class="n">56%</td><td>Review and refresh</td></tr>
+<tr><td>Jumped last month (50% or more)</td><td class="n">20,375</td><td class="n">47%</td><td>Wait and watch</td></tr>
+</table></div>
+<p>Each page is counted once, in the first group that fits: site, fading, page, jump, no sign. A person decides in every case. Deleting, merging, redirecting or rewriting pages should never run automatically from this list.</p>
+
+<h2>7. Reproduce this work</h2>
+<p>All code is in <a href="https://github.com/Hamayil6/flyrank-ml-internship">the project repository</a>. The main notebook is <a href="https://github.com/Hamayil6/flyrank-ml-internship/blob/main/work/notebooks/capstone.ipynb"><code>capstone.ipynb</code></a>, the <a href="https://github.com/Hamayil6/flyrank-ml-internship/blob/main/work/notebooks/w07_action_playbook.ipynb">action playbook</a> has the review rules, and every number here comes from <a href="https://github.com/Hamayil6/flyrank-ml-internship/blob/main/work/outputs/capstone_metrics.json"><code>capstone_metrics.json</code></a>. The random seed is 42. To rerun it you need free access to the dataset on Hugging Face.</p>
+<p>Tools: Python, DuckDB, scikit-learn, and Claude (AI assistant) for code and drafting.</p>
+
+<h2>8. Acknowledgments and data credit</h2>
+<p>Built on the FlyRank ML Internship dataset, provided by <a href="https://flyrank.ai">FlyRank</a>. Thank you to the FlyRank team for opening real, pseudonymized data to interns.</p>
+</main></body></html>
